@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GuestAdminTool")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+06078e47c6d1b693b07e1ae18996967d04b471d8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e8d0ae2e03b9b0d1c19931a8278c74cc0feca618")]
 [assembly: System.Reflection.AssemblyProductAttribute("GuestAdminTool")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GuestAdminTool")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
