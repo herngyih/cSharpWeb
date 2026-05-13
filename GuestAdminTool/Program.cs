@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.Identity.Web;
+using GuestAdminTool.Services;
 
 using GraphServiceClient = Microsoft.Graph.GraphServiceClient;
 using DelegateAuthenticationProvider = Microsoft.Graph.DelegateAuthenticationProvider;
@@ -34,6 +35,7 @@ builder.Services.AddScoped<GraphServiceClient>(provider =>
 });
 
 builder.Services.AddAuthorization();
+builder.Services.AddScoped<GraphUserService>();
 
 var app = builder.Build();
 
@@ -93,15 +95,23 @@ app.MapGet("/logout", async (HttpContext context) =>
 });
 
 // Existing Graph endpoint
-app.MapGet("/me", async (GraphServiceClient graphClient) =>
-{
-    var me = await graphClient.Me.Request().GetAsync();
+// app.MapGet("/me", async (GraphServiceClient graphClient) =>
+// {
+//     var me = await graphClient.Me.Request().GetAsync();
 
-    return Results.Ok(new
-    {
-        me.DisplayName,
-        me.UserPrincipalName
-    });
+//     return Results.Ok(new
+//     {
+//         me.DisplayName,
+//         me.UserPrincipalName
+//     });
+// })
+// .RequireAuthorization();
+
+app.MapGet("/me", async (GraphUserService graphUserService) =>
+{
+    var me = await graphUserService.GetMeAsync();
+
+    return Results.Ok(me);
 })
 .RequireAuthorization();
 
